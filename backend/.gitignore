@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+loksetu.db
+loksetu.db-shm
+loksetu.db-wal
+__pycache__/
+.pytest_cache/
+.venv/

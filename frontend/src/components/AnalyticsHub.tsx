@@ -442,7 +442,7 @@ export default function AnalyticsHub() {
     } finally {
       setPanelLoading(false);
     }
-  }, [category, department, district, endDate, forecastCategory, forecastDays, forecastDepartment, forecastMetric, language, startDate]);
+  }, [category, department, district, endDate, forecastCategory, forecastDays, forecastDepartment, forecastMetric, language, query, startDate]);
 
   async function exportCsv() {
     await download(`/api/v1/analytics/export${query ? `?${query}` : ""}`, "jan-kalyan-ai-analytics.csv");

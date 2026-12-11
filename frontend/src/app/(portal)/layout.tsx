@@ -3,6 +3,8 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
+import { StaticPreviewNotice } from "@/components/PreviewNotice";
+import { isStaticPreview } from "@/lib/deployment";
 import {
   Bell,
   Camera,
@@ -118,7 +120,10 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
             <button aria-label="Profile" className="rounded-lg border border-white/8 p-2 text-slate-300"><UserRound size={17} /></button>
           </div>
         </header>
-        <main className="mx-auto max-w-[1500px] p-4 md:p-7">{children}</main>
+        <main className="mx-auto max-w-[1500px] space-y-5 p-4 md:p-7">
+          {isStaticPreview && <StaticPreviewNotice />}
+          {children}
+        </main>
         <footer className="mx-auto flex max-w-[1500px] flex-col gap-2 border-t border-white/10 px-4 py-5 text-xs text-slate-400 md:flex-row md:items-center md:justify-between md:px-7">
           <span>Independent public-service guidance prototype · Not an official government website</span>
           <span>Concept &amp; development: Soumee Maity</span>

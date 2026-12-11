@@ -4,6 +4,10 @@ Jan Kalyan AI is an independent research prototype for multilingual public-servi
 
 The project concept and development are credited to Soumee Maity.
 
+## GitHub Pages preview
+
+The static, read-only frontend preview is published at [Jan Kalyan AI on GitHub Pages](https://soumee007.github.io/Jan-Kalyan-AI/). GitHub Pages cannot host the FastAPI backend: account and OTP flows, grievance submission and tracking, and live analytics are disabled there. Do not enter personal or complaint information. For the full application, deploy the Next.js frontend and FastAPI backend separately as described below.
+
 ## Project structure
 
 - `frontend/` - Next.js, TypeScript and Tailwind citizen portal, including scholarship, employment, agriculture, pension/welfare, ration, utility, transport, complaints/legal and healthcare service directories

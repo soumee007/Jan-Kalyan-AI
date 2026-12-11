@@ -5,11 +5,25 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { FormEvent, Suspense, useState } from "react";
 import { Eye, EyeOff, LockKeyhole, ShieldCheck, UserRound } from "lucide-react";
+import { StaticPreviewNotice } from "@/components/PreviewNotice";
+import { isStaticPreview } from "@/lib/deployment";
 
 const API = "";
 type LoginMode = "citizen" | "register" | "admin";
 
 export default function LoginPage() {
+  if (isStaticPreview) {
+    return (
+      <main className="min-h-screen bg-slate-950 px-5 py-12 text-slate-100">
+        <div className="mx-auto max-w-2xl space-y-6">
+          <h1 className="text-3xl font-bold">Sign-in is unavailable in this preview</h1>
+          <StaticPreviewNotice />
+          <Link href="/overview" className="inline-flex rounded-xl bg-orange-300 px-5 py-3 font-semibold text-slate-950">Continue to the public preview</Link>
+        </div>
+      </main>
+    );
+  }
+
   return (
     <Suspense fallback={<main className="min-h-screen bg-black p-8 text-sm text-slate-400">Loading sign-in…</main>}>
       <LoginForm />

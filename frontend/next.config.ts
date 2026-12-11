@@ -8,14 +8,21 @@ const apiOrigin = (
 ).replace(/\/+$/, "");
 
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
-  async rewrites() {
-    return [{
-      source: "/api/:path*",
-      destination: `${apiOrigin}/api/:path*`,
-    }];
-  },
+  ...(process.env.GITHUB_PAGES === "true"
+    ? {
+        output: "export" as const,
+        basePath: "/Jan-Kalyan-AI",
+        trailingSlash: true,
+        images: { unoptimized: true },
+      }
+    : {
+        async rewrites() {
+          return [{
+            source: "/api/:path*",
+            destination: `${apiOrigin}/api/:path*`,
+          }];
+        },
+      }),
   turbopack: {
     rules: {
       "*.css": {

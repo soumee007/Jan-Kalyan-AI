@@ -38,7 +38,7 @@ Frontend:
 
 ```powershell
 cd frontend
-npm run dev
+npm.cmd run dev
 ```
 
 Open http://localhost:3000.
@@ -46,21 +46,27 @@ The Next.js server proxies `/api/*` to `API_BACKEND_ORIGIN`, which defaults to `
 
 API documentation is available at http://localhost:8000/docs.
 
-## Public deployment readiness
+## Deploy the frontend to Vercel
 
-The application does not have a public URL yet. The Git root on this computer is the parent `Downloads` directory, which contains unrelated personal files. Do not push that parent directory. Create a private, project-only repository containing just `LOKSETU-AI` before connecting it to Render.
+From the repository root, run these commands in PowerShell:
 
-The root `render.yaml` defines the frontend, FastAPI service, and a private-network PostgreSQL database in Singapore. The frontend proxies API requests on the same origin, preserving the existing HTTP-only session-cookie behavior. Its API origin is read from Render's service reference and normalized to HTTPS.
+```powershell
+cd .\frontend
+npm.cmd ci
+npm.cmd run lint
+npm.cmd run build
+npx.cmd vercel
+```
 
-Before deploying:
+On the first run, sign in to Vercel and confirm the project setup and detected Next.js framework. This creates a preview deployment. When it is ready for production:
 
-1. Connect the project-only private repository to Render and select the Blueprint from `render.yaml`.
-2. Set the prompted `LOKSETU_ADMIN_EMAIL`, `LOKSETU_ADMIN_MOBILE`, and a private `LOKSETU_ADMIN_PASSWORD` of at least 12 characters in Render's dashboard. The Blueprint generates `LOKSETU_JWT_SECRET` and enables secure cookies.
-3. Configure `MSG91_AUTH_KEY` and `MSG91_TEMPLATE_ID` privately in Render. OTP will not work until the account and approved template are active. Never put credentials in this file, in Git, or in chat.
-4. The hosted database starts empty. No local SQLite database or citizen records are copied. The API initializes its current schema at startup; versioned migrations are not configured.
-5. After a successful deploy, use the public `onrender.com` URL shown in the Render dashboard. HTTPS enables the browser camera permission flow.
+```powershell
+npx.cmd vercel --prod
+```
 
-The selected always-on plans currently estimate to about **$20/month before tax or SMS**: $7 each for the frontend and API, plus $6 for PostgreSQL. Render includes 5 GB monthly bandwidth, then charges $0.15/GB. MSG91 SMS is billed separately. Render's free web services sleep after 15 minutes idle, and free PostgreSQL expires after 30 days, so free plans are not suitable for an always-on link. Review current charges in Render before creating resources.
+The URL printed by Vercel is the frontend URL. Vercel deploys only the Next.js frontend; it does not deploy the FastAPI backend or its database. Host the backend and a persistent database separately. In Vercel project settings, add `API_BACKEND_ORIGIN` with the backend's public HTTPS origin, then redeploy. The frontend proxies `/api/*` requests through that origin, preserving same-origin session cookies.
+
+Configure backend secrets privately on the backend host: `LOKSETU_JWT_SECRET`, `LOKSETU_ADMIN_EMAIL`, `LOKSETU_ADMIN_MOBILE`, `LOKSETU_ADMIN_PASSWORD`, `LOKSETU_COOKIE_SECURE=true`, and, if using OTP delivery, `MSG91_AUTH_KEY` and `MSG91_TEMPLATE_ID`. Never put credentials in Git or share them in chat. Start with an empty database or approved non-sensitive demonstration data; this prototype is not production-hardened for sensitive citizen information.
 
 This is still a prototype, not production-hardened for sensitive citizen information. Do not import real citizen records; rate limiting, production monitoring, backup/restore procedures and a security review are still required. Public deployment should use an empty database or approved non-sensitive demonstration data.
 

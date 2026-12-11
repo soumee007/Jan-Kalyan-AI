@@ -41,6 +41,31 @@ jobs:
         env:
           GITHUB_PAGES: "true"
           NEXT_PUBLIC_STATIC_PREVIEW: "true"
+      - name: Fix public asset paths for GitHub Pages project site
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          output = Path("frontend/out")
+          replacements = {
+              b"/jan-kalyan-ai.png": b"/Jan-Kalyan-AI/jan-kalyan-ai.png",
+              b"/ashoka-stambha.png": b"/Jan-Kalyan-AI/ashoka-stambha.png",
+          }
+
+          for file in output.rglob("*"):
+              if not file.is_file():
+                  continue
+              try:
+                  content = file.read_bytes()
+                  content.decode("utf-8")
+              except (OSError, UnicodeDecodeError):
+                  continue
+              updated = content
+              for old, new in replacements.items():
+                  updated = updated.replace(old, new)
+              if updated != content:
+                  file.write_bytes(updated)
+          PY
       - name: Add GitHub Pages compatibility file
         run: touch ./frontend/out/.nojekyll
       - name: Upload Pages artifact
